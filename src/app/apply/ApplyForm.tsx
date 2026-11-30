@@ -199,7 +199,7 @@ export function ApplyForm() {
         <NameMediaConsentTerms first={2} />
 
         <p className="text-ink-soft">
-          위 1~3 항목에 모두 동의해야 입단을 신청할 수 있습니다.{" "}
+          위 1~3 항목은 입단 필수 사항으로, 모두 동의해야 입단을 신청할 수 있습니다.{" "}
           <Link href="/privacy" target="_blank" className="underline">
             개인정보처리방침
           </Link>

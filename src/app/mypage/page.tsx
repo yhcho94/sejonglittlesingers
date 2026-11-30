@@ -195,7 +195,7 @@ export default async function MyPage({ searchParams }: PageProps<"/mypage">) {
         <section className="card md:col-span-3">
           <h2 className="text-lg font-semibold text-navy">자녀 단원 이름 게시 · 초상권(사진·영상) 이용 동의</h2>
           <p className="mt-1 text-sm text-ink-soft">
-            합창단 활동을 위해 아래 내용에 모두 동의가 필요합니다. (입단 신청서의 동의와 같습니다) 철회는 합창단에 요청해 주세요.
+            입단 필수 사항으로, 아래 내용에 모두 동의가 필요합니다. (입단 신청서의 동의와 같습니다)
           </p>
           <div className="mt-3 space-y-3 rounded-sm bg-cream p-4 text-sm">
             <NameMediaConsentTerms />

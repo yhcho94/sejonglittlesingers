@@ -75,7 +75,7 @@ export async function updateMyMediaConsent(_prev: FormState, formData: FormData)
   if (!current) return { error: "로그인이 필요합니다." };
   const singerId = Number(formData.get("singer_id"));
   if (!Number.isSafeInteger(singerId)) return { error: "잘못된 요청입니다." };
-  // 이름 게시·초상권(①②③)은 항목별 선택 없이 모두 동의 (입단 신청서와 같음). 철회는 합창단에 요청
+  // 이름 게시·초상권(①②③)은 입단 필수 사항: 항목별 선택 없이 모두 동의 (입단 신청서와 같음)
   if (formData.get("consent_all") !== "on") return { error: "동의 칸에 체크해 주세요." };
 
   const supabase = await createClient();
