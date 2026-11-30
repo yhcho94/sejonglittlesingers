@@ -2,6 +2,9 @@
 // 문구를 바꾸면 VERSION 도 올려 주세요. (동의 기록에 어떤 문구에 동의했는지 남습니다)
 export const MEDIA_CONSENT_VERSION = "2026-09-24-5y";
 
+// 입단 신청서의 통합 동의(개인정보·이름 게시·초상권 ①②③ 모두 필수) 문구 버전
+export const APPLY_CONSENT_VERSION = "2026-12-01-apply-all-5y";
+
 // 초상권 동의 이용 기간 (동의한 날부터)
 export const MEDIA_CONSENT_YEARS = 5;
 

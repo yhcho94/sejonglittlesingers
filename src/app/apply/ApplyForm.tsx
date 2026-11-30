@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { submitApplication } from "@/app/actions/applications";
 import { FormMessage, SubmitButton } from "@/components/form";
-import { MediaConsentFields } from "@/components/MediaConsentFields";
+import { MEDIA_CONSENT_YEARS } from "@/lib/media-consent";
 import { AUDITION_EMAIL, CLASS_OPTIONS, GENDERS, GUARDIAN_RELATIONS } from "@/lib/application-fields";
 import { JOIN_SOURCES } from "@/lib/join-source";
 
@@ -180,46 +180,58 @@ export function ApplyForm() {
         </div>
       </fieldset>
 
-      <fieldset className="space-y-3 rounded-sm bg-cream p-4 text-sm">
-        <legend className="sr-only">동의</legend>
-        <p className="font-medium">개인정보 수집·이용 동의</p>
-        <ul className="list-disc space-y-1 pl-5 text-ink-soft">
-          <li>
-            수집 항목: 보호자 이름·연락처·단원과의 관계, 단원 이름, 생년월일, 성별, 소속 기관, 원하는 반, 사는 동, 가입경로
-            (필수) / 소개해 준 사람, 특이사항 (선택) / 오디션 동영상 (이메일로 제출)
-          </li>
-          <li>이용 목적: 입단 신청 접수·오디션 심사 및 결과 안내(전화·문자·카카오톡), 합창단 운영</li>
-          <li>보유 기간: 개인정보처리방침에 따름 (오디션 동영상은 심사 결과를 정한 날부터 30일 이내 삭제)</li>
-        </ul>
-        <p className="text-ink-soft">
-          동의를 거부할 수 있으나, 필수 항목 동의를 거부하면 신청할 수 없습니다.{" "}
-          <Link href="/privacy" target="_blank" className="underline">개인정보처리방침</Link>
-        </p>
-        <label className="flex items-start gap-2">
-          <input type="checkbox" name="consent_privacy" required className="mt-1" />
-          <span>(필수) 위 개인정보 수집·이용에 동의합니다.</span>
-        </label>
-        <label className="flex items-start gap-2">
-          <input type="checkbox" name="consent_guardian" required className="mt-1" />
-          <span>(필수) 본인은 신청 아동의 법정대리인으로서, 아동의 개인정보 처리에 동의합니다.</span>
-        </label>
-      </fieldset>
+      <fieldset className="space-y-4 rounded-sm bg-cream p-4 text-sm">
+        <legend className="sr-only">개인정보 수집·이용 및 이름 게시·초상권 이용 동의</legend>
+        <p className="font-semibold text-navy">개인정보 수집·이용 및 이름 게시·초상권 이용 동의</p>
 
-      <fieldset className="space-y-2 rounded-sm border border-line p-4 text-sm">
-        <legend className="px-1 font-medium">단원 소개 이름 게시 동의 (선택)</legend>
-        <p className="text-ink-soft">
-          입단이 승인되면 홈페이지 &lsquo;단원 소개&rsquo;에 단원의 이름과 반을 게시합니다. 동의하지 않아도 입단에는 영향이
-          없으며, 동의한 뒤에도 합창단에 요청하면 언제든 게시를 중단합니다.
-        </p>
-        <label className="flex items-start gap-2">
-          <input type="checkbox" name="consent_name_listing" className="mt-1" />
-          <span>(선택) 단원 소개에 단원의 이름과 반을 게시하는 데 동의합니다.</span>
-        </label>
-      </fieldset>
+        <div>
+          <p className="font-medium">1. 개인정보 수집·이용</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-ink-soft">
+            <li>
+              수집 항목: 보호자 이름·연락처·단원과의 관계, 단원 이름, 생년월일, 성별, 소속 기관, 원하는 반, 사는 동, 가입경로,
+              소개해 준 사람·특이사항(적은 경우), 오디션 동영상(이메일로 제출)
+            </li>
+            <li>이용 목적: 입단 신청 접수·오디션 심사 및 결과 안내(전화·문자·카카오톡), 합창단 운영</li>
+            <li>보유 기간: 개인정보처리방침에 따름 (오디션 동영상은 심사 결과를 정한 날부터 30일 이내 삭제)</li>
+          </ul>
+        </div>
 
-      <fieldset className="space-y-3 rounded-sm border border-line p-4">
-        <legend className="px-1 text-sm font-medium">초상권(사진·영상) 이용 동의 (선택 · 동의일부터 5년)</legend>
-        <MediaConsentFields />
+        <div>
+          <p className="font-medium">2. 단원 소개 이름 게시</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-ink-soft">
+            <li>입단이 승인되면 홈페이지 &lsquo;단원 소개&rsquo;에 단원의 이름과 반을 게시합니다.</li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-medium">3. 초상권(사진·영상) 이용 (동의일부터 {MEDIA_CONSENT_YEARS}년)</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-ink-soft">
+            <li>목적: 합창단 공연·활동 기록과 홍보</li>
+            <li>항목: 단원의 얼굴이 나온 사진·영상, 단원 이름</li>
+            <li>① 공식 채널 게시: 공연·연습·행사 중 촬영한 사진과 영상을 합창단 홈페이지, 유튜브, 네이버 블로그·카페와 앨범·뮤직비디오에 게시</li>
+            <li>② 언론·홍보물: 위 사진과 영상을 언론 보도 자료와 외부 홍보물(공연 포스터·리플릿, 후원·협력 기관 홍보 등)에 사용</li>
+            <li>③ 이름 표시: 사진·영상 게시물과 영상 자막에 단원 이름을 표시</li>
+            <li>
+              이용 기간: 동의한 날부터 {MEDIA_CONSENT_YEARS}년. 기간이 끝나면 다시 동의를 받으며, 다시 동의하지 않으면 새로 게시하지
+              않습니다.
+            </li>
+            <li>
+              동의 후에도 철회를 요청할 수 있습니다. 철회하면 이후 새 게시물에는 사용하지 않고, 요청하시면 이미 올린 게시물도
+              삭제하거나 얼굴을 가립니다.
+            </li>
+            <li>이미 배포된 앨범·인쇄물·언론 기사처럼 합창단이 회수할 수 없는 경우가 있습니다.</li>
+            <li>관객·언론 등 다른 사람이 공연장에서 촬영한 사진·영상은 합창단이 관리할 수 없습니다.</li>
+          </ul>
+        </div>
+
+        <p className="text-ink-soft">
+          위 1~3 항목에 모두 동의해야 입단을 신청할 수 있습니다.{" "}
+          <Link href="/privacy" target="_blank" className="underline">
+            개인정보처리방침
+          </Link>
+        </p>
+
+        <ConsentChecks />
       </fieldset>
 
       <section className="rounded-sm border border-gold/60 bg-gold-soft/50 p-4 text-sm leading-relaxed">
@@ -238,5 +250,44 @@ export function ApplyForm() {
       <FormMessage state={state} />
       <SubmitButton pendingText="신청서 제출 중...">입단 신청서 제출</SubmitButton>
     </form>
+  );
+}
+
+// 동의 체크: 모두 체크해야 제출됨 (브라우저 required + 서버에서 한 번 더 확인)
+const CONSENT_CHECKS = [
+  { name: "consent_privacy", text: "위 개인정보 수집·이용에 동의합니다." },
+  { name: "consent_guardian", text: "본인은 신청 아동의 법정대리인으로서, 아동의 개인정보 처리에 동의합니다." },
+  { name: "consent_name_listing", text: "단원 소개에 단원의 이름과 반을 게시하는 데 동의합니다." },
+  { name: "consent_media", text: "위 초상권(사진·영상) 이용(①②③)에 동의합니다." },
+] as const;
+
+function ConsentChecks() {
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const all = CONSENT_CHECKS.every((c) => checked[c.name]);
+  return (
+    <div className="space-y-2 rounded-sm border border-line bg-white p-3">
+      <label className="flex items-start gap-2 border-b border-line pb-2 font-semibold text-navy">
+        <input
+          type="checkbox"
+          checked={all}
+          onChange={(e) => setChecked(Object.fromEntries(CONSENT_CHECKS.map((c) => [c.name, e.target.checked])))}
+          className="mt-1"
+        />
+        <span>위 내용에 모두 동의합니다.</span>
+      </label>
+      {CONSENT_CHECKS.map((c) => (
+        <label key={c.name} className="flex items-start gap-2">
+          <input
+            type="checkbox"
+            name={c.name}
+            required
+            checked={checked[c.name] ?? false}
+            onChange={(e) => setChecked((prev) => ({ ...prev, [c.name]: e.target.checked }))}
+            className="mt-1"
+          />
+          <span>{c.text}</span>
+        </label>
+      ))}
+    </div>
   );
 }
