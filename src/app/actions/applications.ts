@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth";
 import type { FormState } from "@/lib/types";
-import { MEDIA_CONSENT_VERSION, readMediaConsent } from "@/lib/media-consent";
+import { APPLY_CONSENT_VERSION } from "@/lib/media-consent";
 import { JOIN_SOURCES } from "@/lib/join-source";
 import { CLASS_OPTIONS, GENDERS, GUARDIAN_RELATIONS } from "@/lib/application-fields";
 
@@ -42,8 +42,9 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
   if (!relation) return { error: "단원과의 관계를 입력해 주세요." };
   if (!guardianPhone || !/^[0-9-]{9,20}$/.test(guardianPhone)) return { error: "보호자 연락처는 숫자와 '-'만 사용해 입력해 주세요." };
 
-  if (formData.get("consent_privacy") !== "on" || formData.get("consent_guardian") !== "on") {
-    return { error: "필수 동의 항목에 동의해 주세요." };
+  // 개인정보 수집·이용, 법정대리인, 이름 게시, 초상권 이용에 모두 동의해야 신청 가능
+  if (["consent_privacy", "consent_guardian", "consent_name_listing", "consent_media"].some((k) => formData.get(k) !== "on")) {
+    return { error: "개인정보 수집·이용, 이름 게시, 초상권 이용 동의에 모두 체크해 주세요." };
   }
 
   const gender = String(formData.get("gender") ?? "");
@@ -57,7 +58,6 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
 
   const joinSource = String(formData.get("join_source") ?? "");
   if (!(JOIN_SOURCES as readonly string[]).includes(joinSource)) return { error: "가입경로를 선택해 주세요." };
-  const media = readMediaConsent(formData);
 
   const supabase = await createClient();
   const { error } = await supabase.rpc("submit_application", {
@@ -77,11 +77,11 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
       join_source_detail: joinSource === "기타" ? text(formData, "join_source_detail", 100) : null,
       consent_privacy: true,
       consent_guardian: true,
-      consent_media_channels: media.channels,
-      consent_media_press: media.press,
-      consent_media_name: media.name,
-      consent_media_version: MEDIA_CONSENT_VERSION,
-      consent_name_listing: formData.get("consent_name_listing") === "on",
+      consent_media_channels: true,
+      consent_media_press: true,
+      consent_media_name: true,
+      consent_media_version: APPLY_CONSENT_VERSION,
+      consent_name_listing: true,
     },
   });
 
