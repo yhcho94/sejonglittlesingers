@@ -9,7 +9,7 @@ import { processStorageCleanup } from "@/lib/storage-cleanup";
 import { createClient } from "@/lib/supabase/server";
 import { createSecretClient } from "@/lib/supabase/secret";
 import type { FormState } from "@/lib/types";
-import { APPLY_CONSENT_VERSION } from "@/lib/media-consent";
+import { APPLY_CONSENT_VERSION, hasAllAdmissionConsents } from "@/lib/media-consent";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -76,7 +76,7 @@ export async function updateMyMediaConsent(_prev: FormState, formData: FormData)
   const singerId = Number(formData.get("singer_id"));
   if (!Number.isSafeInteger(singerId)) return { error: "잘못된 요청입니다." };
   // 이름 게시·초상권(①②③)은 입단 필수 사항: 항목별 선택 없이 모두 동의 (입단 신청서와 같음)
-  if (formData.get("consent_all") !== "on") return { error: "동의 칸에 체크해 주세요." };
+  if (!hasAllAdmissionConsents(formData)) return { error: "개인정보 수집·이용, 이름 게시, 초상권 이용 동의에 모두 체크해 주세요." };
 
   const supabase = await createClient();
   // DB 함수가 본인과 연결된 단원인지 다시 확인합니다.

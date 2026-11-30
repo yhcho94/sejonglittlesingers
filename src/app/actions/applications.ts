@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth";
 import type { FormState } from "@/lib/types";
-import { APPLY_CONSENT_VERSION } from "@/lib/media-consent";
+import { APPLY_CONSENT_VERSION, hasAllAdmissionConsents } from "@/lib/media-consent";
 import { JOIN_SOURCES } from "@/lib/join-source";
 import { CLASS_OPTIONS, GENDERS, GUARDIAN_RELATIONS } from "@/lib/application-fields";
 
@@ -43,7 +43,7 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
   if (!guardianPhone || !/^[0-9-]{9,20}$/.test(guardianPhone)) return { error: "보호자 연락처는 숫자와 '-'만 사용해 입력해 주세요." };
 
   // 개인정보 수집·이용, 법정대리인, 이름 게시, 초상권 이용에 모두 동의해야 신청 가능
-  if (["consent_privacy", "consent_guardian", "consent_name_listing", "consent_media"].some((k) => formData.get(k) !== "on")) {
+  if (!hasAllAdmissionConsents(formData)) {
     return { error: "개인정보 수집·이용, 이름 게시, 초상권 이용 동의에 모두 체크해 주세요." };
   }
 

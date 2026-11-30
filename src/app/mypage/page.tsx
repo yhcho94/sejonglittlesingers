@@ -13,7 +13,7 @@ import { isFacultyRole } from "@/lib/staff-bio";
 import { createClient } from "@/lib/supabase/server";
 import type { Application } from "@/lib/types";
 import { consentExpiresOn } from "@/lib/media-consent";
-import { NameMediaConsentTerms } from "@/components/NameMediaConsentTerms";
+import { AdmissionConsentTerms } from "@/components/AdmissionConsentTerms";
 import { AUDITION_EMAIL, auditionMailto } from "@/lib/application-fields";
 import { AdminRequestForm } from "./AdminRequestForm";
 import { MediaConsentForm } from "./MediaConsentForm";
@@ -193,12 +193,10 @@ export default async function MyPage({ searchParams }: PageProps<"/mypage">) {
         {/* 예전 보호자 회원: 연결된 자녀가 있을 때만 */}
         {singers.length > 0 && (
         <section className="card md:col-span-3">
-          <h2 className="text-lg font-semibold text-navy">자녀 단원 이름 게시 · 초상권(사진·영상) 이용 동의</h2>
-          <p className="mt-1 text-sm text-ink-soft">
-            입단 필수 사항으로, 아래 내용에 모두 동의가 필요합니다. (입단 신청서의 동의와 같습니다)
-          </p>
-          <div className="mt-3 space-y-3 rounded-sm bg-cream p-4 text-sm">
-            <NameMediaConsentTerms />
+          <h2 className="text-lg font-semibold text-navy">개인정보 수집·이용 및 이름 게시·초상권 이용 동의</h2>
+          <p className="mt-1 text-sm text-ink-soft">입단 신청서의 동의와 같은 내용입니다.</p>
+          <div className="mt-3 space-y-4 rounded-sm bg-cream p-4 text-sm">
+            <AdmissionConsentTerms />
           </div>
           {singers.length === 0 ? (
             <p className="mt-6 rounded-sm bg-cream px-4 py-3 text-sm text-ink-soft">

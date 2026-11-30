@@ -5,6 +5,13 @@ export const MEDIA_CONSENT_VERSION = "2026-09-24-5y";
 // 입단 신청서의 통합 동의(개인정보·이름 게시·초상권 ①②③ 모두 필수) 문구 버전
 export const APPLY_CONSENT_VERSION = "2026-12-01-apply-all-5y-v2";
 
+// 입단 필수 동의 체크 칸 이름 (입단 신청서·마이페이지, 서버에서 모두 "on" 인지 확인)
+export const ADMISSION_CONSENT_KEYS = ["consent_privacy", "consent_guardian", "consent_name_listing", "consent_media"] as const;
+
+export function hasAllAdmissionConsents(formData: FormData) {
+  return ADMISSION_CONSENT_KEYS.every((k) => formData.get(k) === "on");
+}
+
 // 초상권 동의 이용 기간 (동의한 날부터)
 export const MEDIA_CONSENT_YEARS = 5;
 

@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState, useState } from "react";
 import { submitApplication } from "@/app/actions/applications";
 import { FormMessage, SubmitButton } from "@/components/form";
-import { NameMediaConsentTerms } from "@/components/NameMediaConsentTerms";
+import { AdmissionConsentChecks as ConsentChecks } from "@/components/AdmissionConsentChecks";
+import { AdmissionConsentTerms } from "@/components/AdmissionConsentTerms";
 import { AUDITION_EMAIL, CLASS_OPTIONS, GENDERS, GUARDIAN_RELATIONS } from "@/lib/application-fields";
 import { JOIN_SOURCES } from "@/lib/join-source";
 
@@ -184,26 +184,7 @@ export function ApplyForm() {
         <legend className="sr-only">개인정보 수집·이용 및 이름 게시·초상권 이용 동의</legend>
         <p className="font-semibold text-navy">개인정보 수집·이용 및 이름 게시·초상권 이용 동의</p>
 
-        <div>
-          <p className="font-medium">1. 개인정보 수집·이용</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-ink-soft">
-            <li>
-              수집 항목: 보호자 이름·연락처·단원과의 관계, 단원 이름, 생년월일, 성별, 소속 기관, 원하는 반, 사는 동, 가입경로,
-              소개해 준 사람·특이사항(적은 경우), 오디션 동영상(이메일로 제출)
-            </li>
-            <li>이용 목적: 입단 신청 접수·오디션 심사 및 결과 안내(전화·문자·카카오톡), 합창단 운영</li>
-            <li>보유 기간: 개인정보처리방침에 따름 (오디션 동영상은 심사 결과를 정한 날부터 30일 이내 삭제)</li>
-          </ul>
-        </div>
-
-        <NameMediaConsentTerms first={2} />
-
-        <p className="text-ink-soft">
-          위 1~3 항목은 입단 필수 사항으로, 모두 동의해야 입단을 신청할 수 있습니다.{" "}
-          <Link href="/privacy" target="_blank" className="underline">
-            개인정보처리방침
-          </Link>
-        </p>
+        <AdmissionConsentTerms />
 
         <ConsentChecks />
       </fieldset>
@@ -227,41 +208,3 @@ export function ApplyForm() {
   );
 }
 
-// 동의 체크: 모두 체크해야 제출됨 (브라우저 required + 서버에서 한 번 더 확인)
-const CONSENT_CHECKS = [
-  { name: "consent_privacy", text: "위 개인정보 수집·이용에 동의합니다." },
-  { name: "consent_guardian", text: "본인은 신청 아동의 법정대리인으로서, 아동의 개인정보 처리에 동의합니다." },
-  { name: "consent_name_listing", text: "단원 소개에 단원의 이름과 반을 게시하는 데 동의합니다." },
-  { name: "consent_media", text: "위 초상권(사진·영상) 이용(①②③)에 동의합니다." },
-] as const;
-
-function ConsentChecks() {
-  const [checked, setChecked] = useState<Record<string, boolean>>({});
-  const all = CONSENT_CHECKS.every((c) => checked[c.name]);
-  return (
-    <div className="space-y-2 rounded-sm border border-line bg-white p-3">
-      <label className="flex items-start gap-2 border-b border-line pb-2 font-semibold text-navy">
-        <input
-          type="checkbox"
-          checked={all}
-          onChange={(e) => setChecked(Object.fromEntries(CONSENT_CHECKS.map((c) => [c.name, e.target.checked])))}
-          className="mt-1"
-        />
-        <span>위 내용에 모두 동의합니다.</span>
-      </label>
-      {CONSENT_CHECKS.map((c) => (
-        <label key={c.name} className="flex items-start gap-2">
-          <input
-            type="checkbox"
-            name={c.name}
-            required
-            checked={checked[c.name] ?? false}
-            onChange={(e) => setChecked((prev) => ({ ...prev, [c.name]: e.target.checked }))}
-            className="mt-1"
-          />
-          <span>{c.text}</span>
-        </label>
-      ))}
-    </div>
-  );
-}

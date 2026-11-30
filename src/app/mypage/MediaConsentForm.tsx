@@ -2,9 +2,10 @@
 
 import { useActionState } from "react";
 import { updateMyMediaConsent } from "@/app/actions/account";
+import { AdmissionConsentChecks } from "@/components/AdmissionConsentChecks";
 import { FormMessage, SubmitButton } from "@/components/form";
 
-// 이름 게시·초상권(①②③) 동의: 항목별 선택 없이 한 번에 동의 (입단 신청서와 같음)
+// 입단 필수 동의: 입단 신청서와 같은 내용·같은 체크 칸
 export function MediaConsentForm({
   singer,
 }: {
@@ -25,10 +26,9 @@ export function MediaConsentForm({
       <p className="text-sm">
         현재 상태: <strong className="text-red-700">동의가 필요합니다</strong>
       </p>
-      <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" name="consent_all" required className="mt-1" />
-        <span>위 단원 소개 이름 게시와 초상권(사진·영상) 이용(①②③)에 동의합니다.</span>
-      </label>
+      <div className="text-sm">
+        <AdmissionConsentChecks />
+      </div>
       <FormMessage state={state} />
       <SubmitButton className="btn-outline text-sm" pendingText="저장 중...">
         동의하기

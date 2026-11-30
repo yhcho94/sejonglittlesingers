@@ -1,12 +1,32 @@
+import Link from "next/link";
 import { MEDIA_CONSENT_YEARS } from "@/lib/media-consent";
 
-// 단원 소개 이름 게시 · 초상권(사진·영상) 이용 동의 내용 (입단 신청서·마이페이지 공통, 모두 필수)
+// 입단 필수 동의 내용: 개인정보 수집·이용 · 단원 소개 이름 게시 · 초상권(사진·영상) 이용 (입단 신청서·마이페이지 공통)
 // 문구를 바꾸면 lib/media-consent.ts 의 APPLY_CONSENT_VERSION 도 올려 주세요.
-export function NameMediaConsentTerms({ first = 1 }: { first?: number }) {
+export function AdmissionConsentTerms() {
   return (
     <>
       <div>
-        <p className="font-medium">{first}. 단원 소개 이름 게시</p>
+        <p className="font-medium">1. 개인정보 수집·이용</p>
+        <ul className="mt-1 list-disc space-y-1 pl-5 text-ink-soft">
+          <li>
+            수집 항목: 보호자 이름·연락처·단원과의 관계, 단원 이름, 생년월일,
+            성별, 소속 기관, 원하는 반, 사는 동, 가입경로, 소개해 준
+            사람·특이사항(적은 경우), 오디션 동영상(이메일로 제출)
+          </li>
+          <li>
+            이용 목적: 입단 신청 접수·오디션 심사 및 결과
+            안내(전화·문자·카카오톡), 합창단 운영
+          </li>
+          <li>
+            보유 기간: 개인정보처리방침에 따름 (오디션 동영상은 심사 결과를 정한
+            날부터 30일 이내 삭제)
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p className="font-medium">2. 단원 소개 이름 게시</p>
         <ul className="mt-1 list-disc space-y-1 pl-5 text-ink-soft">
           <li>
             입단이 승인되면 홈페이지 &lsquo;단원 소개&rsquo;에 단원의 이름과
@@ -17,7 +37,7 @@ export function NameMediaConsentTerms({ first = 1 }: { first?: number }) {
 
       <div>
         <p className="font-medium">
-          {first + 1}. 초상권(사진·영상) 이용 (동의일부터 {MEDIA_CONSENT_YEARS}
+          3. 초상권(사진·영상) 이용 (동의일부터 {MEDIA_CONSENT_YEARS}
           년)
         </p>
         <ul className="mt-1 list-disc space-y-1 pl-5 text-ink-soft">
@@ -46,6 +66,14 @@ export function NameMediaConsentTerms({ first = 1 }: { first?: number }) {
           </li>
         </ul>
       </div>
+
+      <p className="text-ink-soft">
+        위 1~3 항목은 입단 필수 사항으로, 모두 동의해야 입단을 신청할 수
+        있습니다.{" "}
+        <Link href="/privacy" target="_blank" className="underline">
+          개인정보처리방침
+        </Link>
+      </p>
     </>
   );
 }
