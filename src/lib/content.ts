@@ -7,6 +7,7 @@ import { facultyOrgEntries, sortOrgEntries, type FacultyRow, type OrgEntry } fro
 import { isFacultyRole } from "@/lib/staff-bio";
 import { DEFAULT_LOGO, parseSiteLogo, type SiteLogo } from "@/lib/site-logo";
 import { parseSiteStats, type SiteStats } from "@/lib/site-stats";
+import type { SitePopup } from "@/lib/site-popups";
 import { DEFAULT_MUSIC, parseMusicSettings, type MusicSettings, type MusicTrack } from "@/lib/site-music";
 import type { AuditionSong } from "@/lib/audition-songs";
 import type { Concert, Faq, Press, Recruitment } from "@/lib/types";
@@ -239,6 +240,21 @@ export const getSiteMusic = cache(async (): Promise<{ settings: MusicSettings; t
     tracks: list.error ? [] : (list.data ?? []),
   };
 });
+
+// 첫 화면 팝업 (0034). 읽지 못하면 빈 목록
+// 로그인한 최상위 관리자에게는 '게시 안 함' 팝업도 함께 옴 (공개 화면은 isPopupLive 로 한 번 더 거름)
+export async function listSitePopups(): Promise<SitePopup[]> {
+  await connection();
+  if (!isSupabaseConfigured) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("site_popups")
+    .select("id, title, image_path, width, height, link_url, starts_on, ends_on, is_active, sort_order")
+    .order("sort_order")
+    .order("id")
+    .returns<SitePopup[]>();
+  return error ? [] : (data ?? []);
+}
 
 // 강사진 소개 약력 (0028). 읽지 못하면 null → 예전(고정) 약력으로 표시
 // 첫 화면에서 반 구성·인원 수가 함께 부르므로 요청마다 한 번만 읽음

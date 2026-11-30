@@ -4,10 +4,12 @@ import Link from "next/link";
 import { ConcertCard } from "@/components/ConcertCard";
 import { CountUp } from "@/components/CountUp";
 import { HeroSlideshow, type HeroSlide } from "@/components/HeroSlideshow";
+import { HomePopup } from "@/components/HomePopup";
 import { NoticeList } from "@/components/NoticeList";
 import { VisitorCounter } from "@/components/VisitorCounter";
 import { CLASS_OPTIONS } from "@/lib/application-fields";
-import { getActiveSingerCount, getFacultyRows, getRecruitment, getSiteStats, getStaffCount, listConcerts, listPublishedPress, pressSource } from "@/lib/content";
+import { getActiveSingerCount, getFacultyRows, getRecruitment, getSiteStats, getStaffCount, listConcerts, listPublishedPress, listSitePopups, pressSource } from "@/lib/content";
+import { isPopupLive, popupImageUrl } from "@/lib/site-popups";
 import type { EventAlbum } from "@/lib/event-albums";
 import { listEventAlbums } from "@/lib/gallery";
 import { SITE_STAT_FIELDS, isCountable, statValue } from "@/lib/site-stats";
@@ -133,7 +135,7 @@ function SectionTitle({
 }
 
 export default async function HomePage() {
-  const [notices, concerts, recruitment, press, RECENT_STAGES, singerCount, staffCount, siteStats, facultyRows, eventAlbums] = await Promise.all([
+  const [notices, concerts, recruitment, press, RECENT_STAGES, singerCount, staffCount, siteStats, facultyRows, eventAlbums, popups] = await Promise.all([
     listPublishedNotices(4),
     listConcerts("upcoming", 3),
     getRecruitment(),
@@ -144,6 +146,7 @@ export default async function HomePage() {
     getSiteStats(),
     getFacultyRows(),
     listEventAlbums(),
+    listSitePopups(),
   ]);
   const MOMENTS = momentsOf(eventAlbums);
   // 반 구성: 단장·반별 부지휘자 (강사진 소개 DB, 읽지 못하면 예전 약력)
@@ -155,8 +158,14 @@ export default async function HomePage() {
     return { value, unit: f.unit || undefined, label: f.label, count: f.key !== "founded" && isCountable(value) };
   });
 
+  // 첫 화면 팝업: 오늘(한국 날짜) 게시 중인 것만, 관리자가 정한 순서대로
+  const popupItems = popups
+    .filter((p) => isPopupLive(p))
+    .map((p) => ({ id: p.id, title: p.title, src: popupImageUrl(p.image_path), width: p.width, height: p.height, link: p.link_url }));
+
   return (
     <>
+      <HomePopup items={popupItems} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
       {/* ── 대표 영역 ───────────────────────────── */}
       {/* 휴대폰·태블릿: 사진 아래에 글자 / PC: 왼쪽 글자, 오른쪽 사진 (아이들을 가리지 않도록) */}
