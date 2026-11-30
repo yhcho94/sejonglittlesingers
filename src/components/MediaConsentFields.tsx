@@ -30,7 +30,7 @@ export function MediaConsentFields({
           />
           <span>
             <strong className="font-medium">
-              (선택) {"①②③"[i]} {item.label}
+              {"①②③"[i]} {item.label}
             </strong>{" "}
             <span className="text-ink-soft">— {item.text}</span>
           </span>

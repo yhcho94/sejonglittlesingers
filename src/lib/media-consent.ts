@@ -3,7 +3,14 @@
 export const MEDIA_CONSENT_VERSION = "2026-09-24-5y";
 
 // 입단 신청서의 통합 동의(개인정보·이름 게시·초상권 ①②③ 모두 필수) 문구 버전
-export const APPLY_CONSENT_VERSION = "2026-12-01-apply-all-5y";
+export const APPLY_CONSENT_VERSION = "2026-12-01-apply-all-5y-v2";
+
+// 입단 필수 동의 체크 칸 이름 (입단 신청서·마이페이지, 서버에서 모두 "on" 인지 확인)
+export const ADMISSION_CONSENT_KEYS = ["consent_privacy", "consent_guardian", "consent_name_listing", "consent_media"] as const;
+
+export function hasAllAdmissionConsents(formData: FormData) {
+  return ADMISSION_CONSENT_KEYS.every((k) => formData.get(k) === "on");
+}
 
 // 초상권 동의 이용 기간 (동의한 날부터)
 export const MEDIA_CONSENT_YEARS = 5;
@@ -33,10 +40,8 @@ export const MEDIA_NOTICE = [
   "목적: 합창단 공연·활동 기록과 홍보",
   "항목: 단원의 얼굴이 나온 사진·영상, (③ 동의 시) 이름",
   "이용 기간: 동의한 날부터 5년. 기간이 끝나면 다시 동의를 받으며, 다시 동의하지 않으면 새로 게시하지 않습니다.",
-  "기간 중에도 언제든 철회할 수 있습니다. 철회하면 이후 새 게시물에는 사용하지 않고, 요청하시면 이미 올린 게시물도 삭제하거나 얼굴을 가립니다.",
   "이미 배포된 앨범·인쇄물·언론 기사처럼 합창단이 회수할 수 없는 경우가 있습니다.",
   "관객·언론 등 다른 사람이 공연장에서 촬영한 사진·영상은 합창단이 관리할 수 없습니다.",
-  "동의하지 않아도 입단과 활동에 불이익이 없으며, 합창단에 요청하면 언제든 항목별로 바꿀 수 있습니다.",
 ];
 
 // 동의 유효기간 끝나는 날 (마지막 동의·변경일 + 5년)

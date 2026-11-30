@@ -12,7 +12,8 @@ import { memberRoleLabel } from "@/lib/member-types";
 import { isFacultyRole } from "@/lib/staff-bio";
 import { createClient } from "@/lib/supabase/server";
 import type { Application } from "@/lib/types";
-import { MEDIA_NOTICE, consentExpiresOn } from "@/lib/media-consent";
+import { consentExpiresOn } from "@/lib/media-consent";
+import { AdmissionConsentTerms } from "@/components/AdmissionConsentTerms";
 import { AUDITION_EMAIL, auditionMailto } from "@/lib/application-fields";
 import { AdminRequestForm } from "./AdminRequestForm";
 import { MediaConsentForm } from "./MediaConsentForm";
@@ -192,16 +193,11 @@ export default async function MyPage({ searchParams }: PageProps<"/mypage">) {
         {/* 예전 보호자 회원: 연결된 자녀가 있을 때만 */}
         {singers.length > 0 && (
         <section className="card md:col-span-3">
-          <h2 className="text-lg font-semibold text-navy">자녀 단원 초상권(사진·영상) 동의 · 이름 게시</h2>
-          <p className="mt-1 text-sm text-ink-soft">
-            항목별로 언제든 동의하거나 철회할 수 있습니다. 활동 단원의 이름과 반은 홈페이지 &lsquo;단원 소개&rsquo;에 게시되며,
-            원하지 않으시면 게시 중단을 선택해 주세요.
-          </p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-xs leading-relaxed text-ink-soft">
-            {MEDIA_NOTICE.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
+          <h2 className="text-lg font-semibold text-navy">개인정보 수집·이용 및 이름 게시·초상권 이용 동의</h2>
+          <p className="mt-1 text-sm text-ink-soft">입단 신청서의 동의와 같은 내용입니다.</p>
+          <div className="mt-3 space-y-4 rounded-sm bg-cream p-4 text-sm">
+            <AdmissionConsentTerms />
+          </div>
           {singers.length === 0 ? (
             <p className="mt-6 rounded-sm bg-cream px-4 py-3 text-sm text-ink-soft">
               이 계정과 연결된 단원이 없습니다. 자녀가 단원인데 보이지 않으면 합창단에 계정 연결을 요청해 주세요. 회원 정보의 연락처가 합창단에 알려 주신 보호자 연락처와 같으면 더 빨리 연결됩니다.
@@ -214,7 +210,7 @@ export default async function MyPage({ searchParams }: PageProps<"/mypage">) {
                     {s.name} <span className="text-sm text-ink-soft">{s.class_name ?? ""}</span>
                     {s.consent_updated_at && (
                       <span className="ml-2 text-xs text-ink-soft">
-                        최근 변경 {formatDate(s.consent_updated_at)} · 유효기간{" "}
+                        동의일 {formatDate(s.consent_updated_at)} · 유효기간{" "}
                         {formatDate(consentExpiresOn(s.consent_updated_at)!)}까지
                       </span>
                     )}
