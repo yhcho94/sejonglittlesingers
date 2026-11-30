@@ -9,7 +9,7 @@ import { processStorageCleanup } from "@/lib/storage-cleanup";
 import { createClient } from "@/lib/supabase/server";
 import { createSecretClient } from "@/lib/supabase/secret";
 import type { FormState } from "@/lib/types";
-import { MEDIA_CONSENT_VERSION, readMediaConsent } from "@/lib/media-consent";
+import { APPLY_CONSENT_VERSION } from "@/lib/media-consent";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -75,24 +75,25 @@ export async function updateMyMediaConsent(_prev: FormState, formData: FormData)
   if (!current) return { error: "로그인이 필요합니다." };
   const singerId = Number(formData.get("singer_id"));
   if (!Number.isSafeInteger(singerId)) return { error: "잘못된 요청입니다." };
-  const media = readMediaConsent(formData);
+  // 이름 게시·초상권(①②③)은 항목별 선택 없이 모두 동의 (입단 신청서와 같음). 철회는 합창단에 요청
+  if (formData.get("consent_all") !== "on") return { error: "동의 칸에 체크해 주세요." };
 
   const supabase = await createClient();
   // DB 함수가 본인과 연결된 단원인지 다시 확인합니다.
   const { error } = await supabase.rpc("set_my_media_consent", {
     p_singer_id: singerId,
-    p_channels: media.channels,
-    p_press: media.press,
-    p_name: media.name,
-    p_version: MEDIA_CONSENT_VERSION,
+    p_channels: true,
+    p_press: true,
+    p_name: true,
+    p_version: APPLY_CONSENT_VERSION,
   });
   if (error) return { error: "저장하지 못했습니다. 잠시 후 다시 시도해 주세요." };
   const hidden = await supabase.rpc("set_my_name_hidden", {
     p_singer_id: singerId,
-    p_hidden: formData.get("name_hidden") === "on",
+    p_hidden: false,
   });
   if (hidden.error) return { error: "이름 게시 설정을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요." };
   revalidatePath("/mypage");
   revalidatePath("/singers");
-  return { success: "저장했습니다." };
+  return { success: "동의했습니다." };
 }
