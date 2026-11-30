@@ -9,6 +9,7 @@ import { formatDateTime } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { Application, Profile } from "@/lib/types";
 import { AUDITION_EMAIL, CLASS_OPTIONS } from "@/lib/application-fields";
+import { ApplicationEditForm } from "./ApplicationEditForm";
 import { ReviewForm } from "./ReviewForm";
 
 type Detail = Application & {
@@ -159,6 +160,16 @@ export default async function AdminApplicationDetail({
             </Link>
           )}
         </section>
+      )}
+
+      {app.status !== "rejected" && (
+        <details className="card mt-6">
+          <summary className="cursor-pointer font-bold text-navy">신청 내용 수정</summary>
+          <p className="mt-2 mb-4 text-sm text-ink-soft">
+            보호자는 계정 없이 신청하므로 직접 고칠 수 없습니다. 전화·문자로 받은 내용을 여기서 대신 고쳐 주세요.
+          </p>
+          <ApplicationEditForm app={app} />
+        </details>
       )}
 
       <section className="card mt-6">

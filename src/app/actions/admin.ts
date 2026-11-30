@@ -7,6 +7,7 @@ import { adminFor } from "@/lib/auth";
 import type { AdminGate } from "@/lib/admin-perms";
 import { fromKstInputValue } from "@/lib/format";
 import { JOIN_STEPS_MAX } from "@/lib/join-page";
+import { readApplicationFields } from "@/lib/application-form";
 import type { ApplicationStatus, FormState } from "@/lib/types";
 
 // 서버 액션은 외부에서 직접 호출될 수 있으므로 매번 관리자 여부를 확인합니다. (DB 의 RLS 가 한 번 더 막습니다)
@@ -101,7 +102,7 @@ export async function reviewApplication(_prev: FormState, formData: FormData): P
     success:
       status === "rejected"
         ? "반려 처리했습니다. 사진과 상세 정보는 삭제되었고, 신청 기록은 5일 후 삭제됩니다."
-        : "심사 결과를 저장했습니다. 신청자는 마이페이지에서 확인할 수 있습니다.",
+        : "심사 결과를 저장했습니다. 결과는 자동으로 전달되지 않으니 보호자 연락처로 직접 안내해 주세요.",
   };
 }
 
@@ -315,4 +316,23 @@ export async function deletePress(formData: FormData) {
   await admin.supabase.from("press").delete().eq("id", id);
   revalidatePath("/press");
   redirect("/admin/press");
+}
+
+// ── 입단 신청 내용 관리자 수정 (보호자는 계정이 없어 직접 고칠 수 없음) ──
+export async function adminUpdateApplication(_prev: FormState, formData: FormData): Promise<FormState> {
+  const admin = await adminClient("applications");
+  if (!admin) return DENIED;
+  const id = Number(formData.get("id"));
+  if (!Number.isSafeInteger(id)) return { error: "잘못된 요청입니다." };
+  const fields = readApplicationFields(formData);
+  if ("error" in fields) return fields;
+
+  const { data: current } = await admin.supabase.from("applications").select("status").eq("id", id).maybeSingle();
+  if (!current) return { error: "신청서를 찾지 못했습니다." };
+  if (current.status === "rejected") return { error: "반려된 신청은 상세 정보가 지워져 수정할 수 없습니다." };
+
+  const { error } = await admin.supabase.from("applications").update(fields.values).eq("id", id);
+  if (error) return { error: "저장하지 못했습니다. (0035 SQL 실행 여부를 확인해 주세요)" };
+  revalidatePath("/admin", "layout");
+  return { success: "신청 내용을 수정했습니다." };
 }
