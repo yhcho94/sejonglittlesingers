@@ -67,6 +67,33 @@ export function AdmissionConsentTerms() {
         </ul>
       </div>
 
+      <div className="rounded-sm border border-gold/50 bg-white/70 p-3">
+        <p className="font-medium text-navy">
+          2·3 항목을 입단 필수로 받는 이유
+        </p>
+        <ul className="mt-1 list-disc space-y-1 pl-5 text-ink-soft">
+          <li>
+            합창단은 여러 단원이 함께 무대에 서는 단체 활동이라, 공연·연습·행사
+            사진과 영상에는 대부분 여러 단원이 함께 나옵니다.
+          </li>
+          <li>
+            공연 녹화, 방송·언론 취재, 행사 기록 촬영은 미리 알 수 없이 수시로
+            이루어지며, 합창단 홍보와 운영(후원·협력 기관 보고, 단원 모집 등)에
+            꼭 필요합니다.
+          </li>
+          <li>
+            한 단원이라도 동의하지 않으면 그 단원이 나온 단체 사진·영상 전체를
+            쓸 수 없게 되어, 다른 모든 단원의 활동 기록과 홍보까지 막히게
+            됩니다.
+          </li>
+          <li>
+            그래서 입단할 때 이 내용에 동의하신 분에 한해 입단을 받고 있습니다.
+            동의를 원하지 않으시면 입단하지 않으실 수 있으며, 입단 후 동의를
+            철회하시면 단원 활동을 계속할 수 없어 퇴단 처리됩니다.
+          </li>
+        </ul>
+      </div>
+
       <p className="text-ink-soft">
         위 1~3 항목은 입단 필수 사항으로, 모두 동의해야 입단을 신청할 수
         있습니다.{" "}
