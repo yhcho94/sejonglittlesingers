@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { site } from "@/lib/site";
 
@@ -323,18 +322,6 @@ export default function PrivacyPage() {
             <p>
               이 개인정보처리방침은 2026년 12월 1일부터 적용됩니다.
             </p>
-            <ul className="mt-2">
-              <li>
-                주요 변경: 단원 소개 이름·반 게시와 초상권(사진·영상) 이용을 입단 필수 동의로 변경, 강사진 소개·동의 기록·브라우저
-                저장소 사용 내용 추가
-              </li>
-              <li>
-                이전 방침:{" "}
-                <Link href="/privacy/2026-11-01" className="underline">
-                  2026년 11월 1일 ~ 2026년 11월 30일 시행
-                </Link>
-              </li>
-            </ul>
           </section>
         </article>
       </div>
