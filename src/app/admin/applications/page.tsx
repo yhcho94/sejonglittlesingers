@@ -44,7 +44,7 @@ export default async function AdminApplicationsPage({
           </ul>
         </div>
       )}
-      <div className="mb-4 flex flex-wrap gap-2 text-sm">
+      <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         {FILTERS.map((f) => (
           <Link
             key={f}
@@ -54,6 +54,14 @@ export default async function AdminApplicationsPage({
             {f === "all" ? "전체" : STATUS_LABEL[f]}
           </Link>
         ))}
+        {/* 파일 다운로드는 새로고침 없이 받도록 일반 링크 사용 */}
+        <a
+          href={filter === "all" ? "/admin/applications/export" : `/admin/applications/export?status=${filter}`}
+          className="btn-outline ml-auto text-xs"
+          download
+        >
+          엑셀 다운로드 ({filter === "all" ? "전체" : STATUS_LABEL[filter]} {rows?.length ?? 0}건)
+        </a>
       </div>
       <div className="card overflow-x-auto p-0">
         <table className="w-full min-w-[640px] text-left text-sm">
@@ -101,6 +109,9 @@ export default async function AdminApplicationsPage({
           </tbody>
         </table>
       </div>
+      <p className="mt-4 text-xs text-ink-soft">
+        내려받은 엑셀 파일에는 아동·보호자 개인정보가 들어 있으니 공유·보관에 주의하고 사용 후 삭제해 주세요.
+      </p>
     </>
   );
 }
