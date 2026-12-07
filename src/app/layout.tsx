@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Noto_Serif_KR } from "next/font/google";
+import { Noto_Serif_KR } from "next/font/google";
+import localFont from "next/font/local";
 // 본문 글꼴: 프리텐다드 (SIL OFL, 글자 범위별로 나눠 필요한 부분만 내려받음)
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { FloatingContact } from "@/components/FloatingContact";
@@ -17,11 +18,15 @@ const notoSerifKr = Noto_Serif_KR({
   preload: false,
 });
 
-// 영문 장식 글꼴 (SEJONG LITTLE SINGERS 등)
-const cormorant = Cormorant_Garamond({
+// 영문 장식 글꼴 (SEJONG LITTLE SINGERS 등): Cormorant Garamond (SIL OFL, src/app/fonts)
+// 빌드 때 구글 글꼴을 내려받다 배포가 실패한 적이 있어 사이트 안 파일로 둠
+const cormorant = localFont({
   variable: "--font-cormorant",
-  weight: ["500", "600"],
-  subsets: ["latin"],
+  display: "swap",
+  src: [
+    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
 });
 
 // 첫 화면(기본) 제목: 합창단 이름 + '세종시 어린이 합창단 공식 홈페이지'
