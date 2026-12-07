@@ -5,7 +5,7 @@ import { submitApplication } from "@/app/actions/applications";
 import { FormMessage, SubmitButton } from "@/components/form";
 import { AdmissionConsentChecks as ConsentChecks } from "@/components/AdmissionConsentChecks";
 import { AdmissionConsentTerms } from "@/components/AdmissionConsentTerms";
-import { AUDITION_EMAIL, CLASS_OPTIONS, GENDERS, GUARDIAN_RELATIONS } from "@/lib/application-fields";
+import { AUDITION_EMAIL, CLASS_NOTICES, CLASS_OPTIONS, GENDERS, GUARDIAN_RELATIONS } from "@/lib/application-fields";
 import { JOIN_SOURCES } from "@/lib/join-source";
 
 export function ApplyForm() {
@@ -116,9 +116,10 @@ export function ApplyForm() {
           <p className="mb-2 text-xs text-ink-soft">반별 남은 자리만큼 선착순으로 배정합니다.</p>
           <div className="grid gap-2 sm:grid-cols-3">
             {CLASS_OPTIONS.map((c) => (
-              <label key={c.name} className="flex cursor-pointer items-center gap-2 rounded-sm border border-line bg-white px-3 py-2.5 text-sm has-[:checked]:border-navy has-[:checked]:bg-cream">
+              <label key={c.name} className="flex cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-sm border border-line bg-white px-3 py-2.5 text-sm has-[:checked]:border-navy has-[:checked]:bg-cream">
                 <input type="radio" name="desired_class" value={c.name} required />
                 {c.name} <span className="text-ink-soft">({c.day})</span>
+                {CLASS_NOTICES[c.name] && <span className="ml-auto text-xs font-medium text-red-700">{CLASS_NOTICES[c.name]}</span>}
               </label>
             ))}
           </div>
