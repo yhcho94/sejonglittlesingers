@@ -5,6 +5,11 @@ export const CLASS_OPTIONS = [
   { name: "선율반", day: "수요일" },
 ] as const;
 
+// 반별 안내 (정원 마감 등): 신청서의 반 선택 칸 오른쪽에 표시. 마감이 풀리면 해당 줄을 지웁니다.
+export const CLASS_NOTICES: Partial<Record<string, string>> = {
+  울림반: "정원 마감되어 대기후보로 신청됩니다.",
+};
+
 export const GENDERS = ["남", "여"] as const;
 
 // 신청하는 보호자와 단원의 관계 (기타는 직접 입력)
