@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SignupForm } from "./SignupForm";
 
-export const metadata: Metadata = { title: "운영진 회원가입" };
+// 회원가입 화면은 검색 결과에 낼 필요가 없음 (/signup?type=staff 가 중복 페이지로 잡히지 않게)
+export const metadata: Metadata = { title: "운영진 회원가입", alternates: { canonical: "/signup" }, robots: { index: false, follow: true } };
 
 // 회원가입은 합창단 운영진만 받습니다. 보호자는 회원가입 없이 입단 신청서를 냅니다.
 export default function SignupPage() {

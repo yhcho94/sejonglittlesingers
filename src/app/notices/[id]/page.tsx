@@ -7,7 +7,8 @@ import { formatDateTime } from "@/lib/format";
 export async function generateMetadata({ params }: PageProps<"/notices/[id]">): Promise<Metadata> {
   const { id } = await params;
   const notice = await getPublishedNotice(Number(id));
-  return { title: notice?.title ?? "공지사항" };
+  // 같은 공지가 여러 주소로 잡히지 않도록 대표 주소 지정
+  return { title: notice?.title ?? "공지사항", alternates: notice ? { canonical: `/notices/${Number(id)}` } : undefined };
 }
 
 export default async function NoticeDetailPage({ params }: PageProps<"/notices/[id]">) {

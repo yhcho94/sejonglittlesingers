@@ -4,7 +4,7 @@ import { InstallButton } from "@/components/InstallButton";
 import { PageHeader } from "@/components/PageHeader";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "홈 화면에 앱 설치" };
+export const metadata: Metadata = { title: "홈 화면에 앱 설치", alternates: { canonical: "/install" } };
 
 const GUIDES = [
   {

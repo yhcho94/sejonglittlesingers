@@ -15,9 +15,14 @@ export async function generateMetadata({ params }: PageProps<"/gallery/[id]">): 
   const data = await load((await params).id);
   if (!data) return { title: "사진 갤러리" };
   const cover = data.photos.find((p) => p.id === data.album.cover_photo_id) ?? data.photos[0];
+  const { album } = data;
   return {
-    title: `${data.album.title} · 사진 갤러리`,
-    description: data.album.description ?? undefined,
+    title: `${album.title} · 사진 갤러리`,
+    // 설명이 없으면 날짜·장소·사진 수로 앨범마다 다른 설명을 만들어 검색엔진이 서로 다른 페이지로 보게 함
+    description:
+      album.description ??
+      [album.taken_on?.replaceAll("-", ". "), album.venue, `${album.title} 사진 ${data.photos.length}장`].filter(Boolean).join(" · "),
+    alternates: { canonical: `/gallery/${album.id}` },
     openGraph: cover ? { images: [{ url: galleryUrl(cover.path), width: cover.width, height: cover.height }] } : undefined,
   };
 }
