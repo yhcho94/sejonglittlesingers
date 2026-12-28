@@ -3,7 +3,8 @@ import Link from "next/link";
 import { safeNext } from "@/lib/auth";
 import { LoginForm } from "./LoginForm";
 
-export const metadata: Metadata = { title: "로그인" };
+// 로그인 화면은 검색 결과에 낼 필요가 없음 (?next=… 주소가 중복 페이지로 잡히지 않게)
+export const metadata: Metadata = { title: "로그인", alternates: { canonical: "/login" }, robots: { index: false, follow: true } };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;

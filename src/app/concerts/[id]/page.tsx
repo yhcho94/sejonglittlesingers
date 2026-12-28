@@ -6,8 +6,10 @@ import { formatConcertDate } from "@/lib/format";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 
 export async function generateMetadata({ params }: PageProps<"/concerts/[id]">): Promise<Metadata> {
-  const concert = await getPublishedConcert(Number((await params).id));
-  return { title: concert?.title ?? "공연 일정" };
+  const id = Number((await params).id);
+  const concert = await getPublishedConcert(id);
+  // 같은 공연이 여러 주소(예: /concerts/01)로 잡히지 않도록 대표 주소 지정
+  return { title: concert?.title ?? "공연 일정", alternates: concert ? { canonical: `/concerts/${id}` } : undefined };
 }
 
 export default async function ConcertDetailPage({ params }: PageProps<"/concerts/[id]">) {

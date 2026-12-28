@@ -39,7 +39,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ]);
     for (const n of notices) entries.push({ url: url(`/notices/${n.id}`), lastModified: n.updated_at, priority: 0.5 });
     for (const c of [...upcoming, ...past]) entries.push({ url: url(`/concerts/${c.id}`), priority: 0.5 });
-    for (const a of albums.filter((a) => a.is_published && a.count > 0)) {
+    // 사진첩 목록에서 '모두 보기'로 연결되는 앨범(사진 3장 이상)만. 1~2장 앨범은 목록에서 이미 다 보여 줌
+    for (const a of albums.filter((a) => a.is_published && a.count > 2)) {
       entries.push({ url: url(`/gallery/${a.id}`), priority: 0.4 });
     }
   } catch (e) {
